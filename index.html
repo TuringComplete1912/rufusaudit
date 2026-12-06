@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RufusAudit — Amazon Listing Compliance &amp; COSMO Workbench</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --amber: #d97706;
+        --amber-bg: #fffbeb;
+        --risk: #dc2626;
+        --risk-bg: #fef2f2;
+        --pass: #059669;
+        --pass-bg: #ecfdf5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .mono {
+        font-family: 'Consolas', 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      a {
+        color: var(--text);
+      }
+      .container {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        background: var(--text);
+        color: #ffffff;
+        border-bottom: 1px solid #1e293b;
+      }
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        color: #ffffff;
+      }
+      .brand-mark {
+        width: 12px;
+        height: 12px;
+        background: var(--amber);
+        display: inline-block;
+        border-radius: 2px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 13.5px;
+      }
+      .nav-links a {
+        color: #cbd5e1;
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        color: #ffffff;
+      }
+      .lang-btn {
+        background: #1e293b;
+        color: #f8fafc;
+        border: 1px solid #334155;
+        border-radius: 4px;
+        padding: 4px 10px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .verify-strip {
+        background: var(--amber-bg);
+        border-bottom: 1px solid #fde68a;
+        padding: 10px 0;
+        font-size: 13px;
+        color: #78350f;
+      }
+      .verify-strip strong {
+        color: var(--text);
+      }
+      .hero {
+        padding: 40px 0 28px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+        align-items: start;
+      }
+      @media (max-width: 840px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+      .eyebrow {
+        display: inline-block;
+        padding: 3px 8px;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      h1 {
+        margin: 12px 0 12px;
+        font-size: 30px;
+        line-height: 1.25;
+        font-weight: 800;
+      }
+      .lead {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 16px;
+        border-radius: 5px;
+        font-size: 13.5px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--text);
+        color: #ffffff;
+        border: 1px solid var(--text);
+      }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border-strong);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 18px;
+      }
+      .mock-panel {
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .mock-head {
+        background: var(--text);
+        color: #ffffff;
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+      }
+      .mock-body {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 12.5px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .badge-risk {
+        background: var(--risk-bg);
+        color: var(--risk);
+        border: 1px solid #fecaca;
+      }
+      .badge-pass {
+        background: var(--pass-bg);
+        color: var(--pass);
+        border: 1px solid #a7f3d0;
+      }
+      .badge-amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+        border: 1px solid #fde68a;
+      }
+      .mock-row {
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--bg);
+      }
+      section.block {
+        padding: 24px 0;
+      }
+      h2 {
+        margin: 0 0 14px;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      @media (max-width: 760px) {
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 15.5px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .price-num {
+        font-size: 26px;
+        font-weight: 800;
+        margin: 6px 0;
+      }
+      ul.clean {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      footer {
+        margin-top: 32px;
+        padding: 22px 0 34px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-bar">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>RUFUS AUDIT</span>
+          <span class="mono" style="color: #94a3b8; font-size: 12px">v0.2.0</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features" data-zh="核心能力" data-en="Features">核心能力</a>
+          <a href="#pricing" data-zh="订阅与授权" data-en="Pricing">订阅与授权</a>
+          <a href="#support" data-zh="退款与支持" data-en="Refund &amp; Support">退款与支持</a>
+          <a href="./privacy.html" data-zh="隐私政策 (Limited Use)" data-en="Privacy Policy">隐私政策 (Limited Use)</a>
+          <button id="langBtn" class="lang-btn mono" type="button">EN</button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="verify-strip">
+      <div class="container">
+        <strong data-zh="官方创作者主页与国内赞助订阅入口（爱发电认证关联）：" data-en="Official Creator &amp; Domestic Subscription Page (Afdian):">
+          官方创作者主页与国内赞助订阅入口（爱发电认证关联）：
+        </strong>
+        <a class="mono" href="https://ifdian.net/a/rufusaudit" target="_blank" rel="noopener noreferrer">
+          https://ifdian.net/a/rufusaudit
+        </a>
+        <span data-zh=" ｜ 独立开发者：TuringComplete1912" data-en=" | Maintainer: TuringComplete1912">
+          ｜ 独立开发者：TuringComplete1912
+        </span>
+      </div>
+    </div>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <span class="eyebrow mono" data-zh="CHROME MANIFEST V3 · BILINGUAL WORKBENCH" data-en="CHROME MANIFEST V3 · BILINGUAL WORKBENCH">
+            CHROME MANIFEST V3 · BILINGUAL WORKBENCH
+          </span>
+          <h1 data-zh="亚马逊 Listing 合规红线体检与竞品反杀工作台" data-en="Amazon Listing Compliance &amp; COSMO Optimization Workbench">
+            亚马逊 Listing 合规红线体检与竞品反杀工作台
+          </h1>
+          <p class="lead" data-zh="面向亚马逊中小卖家与运营团队的轻量侧边栏工具。集成了确定性 EPA/FDA/促销违规词扫描、2024 Listing 打分表前台客观核对、UTF-8 字节精准计量、零 AI 套话五点改写以及中文美工第 2–5 张副图需求单生成。" data-en="A lightweight Manifest V3 side-panel workbench for Amazon sellers. Combines deterministic EPA/FDA/promo policy scanning, 2024 Listing Rubric storefront checks, real-time UTF-8 byte telemetry, zero-AI-cliché bullet rewrites, and designer visual briefs.">
+            面向亚马逊中小卖家与运营团队的轻量侧边栏工具。集成了确定性 EPA/FDA/促销违规词扫描、2024 Listing 打分表前台客观核对、UTF-8 字节精准计量、零 AI 套话五点改写以及中文美工第 2–5 张副图需求单生成。
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://ifdian.net/a/rufusaudit" target="_blank" rel="noopener noreferrer" data-zh="前往爱发电主页 (ifdian.net/a/rufusaudit)" data-en="Support &amp; Subscribe on Afdian">
+              前往爱发电主页 (ifdian.net/a/rufusaudit)
+            </a>
+            <a class="btn-secondary" href="./privacy.html" data-zh="查看隐私政策与帮助文档" data-en="Read Privacy Policy &amp; Help">
+              查看隐私政策与帮助文档
+            </a>
+          </div>
+        </div>
+
+        <div class="mock-panel" aria-label="Workbench Preview">
+          <div class="mock-head">
+            <span class="mono">RUFUS AUDIT · ASIN B0C9X7CAMP</span>
+            <span class="badge badge-amber mono">2024 RUBRIC</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-row">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px">
+                <strong data-zh="确定性合规与红线扫描" data-en="Deterministic Policy Scan">确定性合规与红线扫描</strong>
+                <span class="badge badge-risk mono">HIGH · EPA TRIGGER</span>
+              </div>
+              <div style="color: var(--muted)">
+                Detected <span class="mono">"Antibacterial"</span> &amp; <span class="mono">"Free Shipping"</span> in Bullet #2/#5
+              </div>
+            </div>
+            <div class="mock-row">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px">
+                <strong data-zh="2024 官方打分表前台自查" data-en="2024 Storefront Rubric">2024 官方打分表前台自查</strong>
+                <span class="badge badge-risk mono">1500px &lt; 1600px</span>
+              </div>
+              <div style="color: var(--muted)">
+                Title 10–200 chars: PASS · Backend Search Term: SELLER CENTRAL ONLY
+              </div>
+            </div>
+            <div class="mock-row">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px">
+                <strong data-zh="去 AI 味五点改写输出" data-en="Zero-Cliché Rewritten Bullet">去 AI 味五点改写输出</strong>
+                <span class="badge badge-pass mono">196 B · OPTIMAL</span>
+              </div>
+              <div>
+                70-LB CAMP STOVE LOAD CAPACITY — Reinforced 6061 aluminum X-frame supports two-burner stoves without center sag.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="block">
+        <h2 data-zh="核心能力与数据透明边界" data-en="Core Capabilities &amp; Data Boundaries">核心能力与数据透明边界</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3 data-zh="1. 确定性合规词与 2024 打分表前台核对" data-en="1. Deterministic Policy &amp; 2024 Rubric Checks">
+              1. 确定性合规词与 2024 打分表前台核对
+            </h3>
+            <p data-zh="规则引擎自动拦截 EPA 抗菌防霉、FDA 医疗宣称、#1 排名词及促销禁用语；对照 2024 Listing 打分表核对标题长度、品牌名开头、图片数量与主图 1600px 缩放阈值，并明确区分前台可观测项与后台自查项，不伪造官方评分。" data-en="Deterministic scanner flags EPA antimicrobial triggers, FDA medical claims, and promo bans. Checks title length, brand prefix, image count, and 1600px zoom readiness against the 2024 rubric without fabricating backend metrics.">
+              规则引擎自动拦截 EPA 抗菌防霉、FDA 医疗宣称、#1 排名词及促销禁用语；对照 2024 Listing 打分表核对标题长度、品牌名开头、图片数量与主图 1600px 缩放阈值，并明确区分前台可观测项与后台自查项，不伪造官方评分。
+            </p>
+          </div>
+          <div class="card">
+            <h3 data-zh="2. 零 AI 塑料套话 + UTF-8 字节窗硬控制" data-en="2. Zero AI Clichés &amp; UTF-8 Byte-Window Control">
+              2. 零 AI 塑料套话 + UTF-8 字节窗硬控制
+            </h3>
+            <p data-zh="内置 45+ 条典型大模型空话过滤词库（如 Elevate your、Seamless、Game-changer），强制采用“具体物理参数 — 场景实证 + 痛点回应”结构，实时校验 140–245 Bytes 安全索引窗。" data-en="Filters 45+ telltale AI marketing clichés and enforces spec-first Amazon bullet structure inside the 140–245 UTF-8 byte indexing window.">
+              内置 45+ 条典型大模型空话过滤词库（如 Elevate your、Seamless、Game-changer），强制采用“具体物理参数 — 场景实证 + 痛点回应”结构，实时校验 140–245 Bytes 安全索引窗。
+            </p>
+          </div>
+          <div class="card">
+            <h3 data-zh="3. 2–3 星真实缺陷聚类 &amp; 美工副图分镜" data-en="3. 2–3 Star Defect Clustering &amp; Designer Visual Briefs">
+              3. 2–3 星真实缺陷聚类 &amp; 美工副图分镜
+            </h3>
+            <p data-zh="自动过滤快递破损噪音，按结构/材质/可用性提炼痛点，支持切换不同海外终端买家画像锚定重点，一键生成第 2–5 张副图美工需求单与 Markdown / CSV 报告。" data-en="Filters shipping noise to extract structural/material defects, retargets copy by shopper persona, and generates 4 slide-by-slide visual briefs plus Markdown/CSV exports.">
+              自动过滤快递破损噪音，按结构/材质/可用性提炼痛点，支持切换不同海外终端买家画像锚定重点，一键生成第 2–5 张副图美工需求单与 Markdown / CSV 报告。
+            </p>
+          </div>
+          <div class="card">
+            <h3 data-zh="4. 极简权限与纯手工粘贴零 DOM 退路" data-en="4. Minimal Permissions &amp; Zero-DOM Manual Paste">
+              4. 极简权限与纯手工粘贴零 DOM 退路
+            </h3>
+            <p data-zh="不自动全站注入、绝不访问 Seller Central 卖家后台与 Cookie。除点击按需读取当前公开商品页外，还提供纯手工粘贴文案模式，服务端即时处理且不落盘保存商品原文。" data-en="No automatic site-wide injection; never reads Seller Central or cookies. Offers both click-triggered single-page extraction and a zero-DOM Manual Paste mode with zero server storage.">
+              不自动全站注入、绝不访问 Seller Central 卖家后台与 Cookie。除点击按需读取当前公开商品页外，还提供纯手工粘贴文案模式，服务端即时处理且不落盘保存商品原文。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="block">
+        <h2 data-zh="订阅方案与自助授权（Plan A）" data-en="Plans &amp; Self-Serve Licensing (Plan A)">订阅方案与自助授权（Plan A）</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3 data-zh="免费体验版" data-en="Free Trial">免费体验版</h3>
+            <div class="price-num mono">¥0</div>
+            <p data-zh="免登录即刻验证核心功能" data-en="No login required to test">免登录即刻验证核心功能</p>
+            <ul class="clean">
+              <li data-zh="每台浏览器设备 3 次完整分析" data-en="3 full analyses per browser device">每台浏览器设备 3 次完整分析</li>
+              <li data-zh="含合规词扫描、2024 打分核对与美工单" data-en="Includes policy scan, 2024 rubric &amp; visual briefs">含合规词扫描、2024 打分核对与美工单</li>
+              <li data-zh="支持纯手工粘贴与标杆测试样本" data-en="Supports Manual Paste &amp; sample fixture">支持纯手工粘贴与标杆测试样本</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color: var(--amber)">
+            <h3 data-zh="专业版（月度订阅 · 爱发电）" data-en="Pro Monthly (Afdian / Creem)">专业版（月度订阅 · 爱发电）</h3>
+            <div class="price-num mono">¥39 <span style="font-size: 13px; color: var(--muted)">/ 月</span></div>
+            <p data-zh="通过爱发电官方主页自助订阅，支持 6 个月 94 折 / 年付 9 折" data-en="Monthly 100 deep analyses with multi-month discounts">
+              通过爱发电官方主页自助订阅，支持 6 个月 94 折 / 年付 9 折
+            </p>
+            <ul class="clean">
+              <li data-zh="每月 100 次深度分析额度（次月重置）" data-en="100 deep analyses/month (resets monthly)">每月 100 次深度分析额度（次月重置）</li>
+              <li data-zh="支持可选 BYOK 自填大模型 API Key" data-en="Optional BYOK API key support">支持可选 BYOK 自填大模型 API Key</li>
+              <li data-zh="凭订单号在插件设置页一键自助查码激活" data-en="Instant self-serve key lookup by order ID">凭订单号在插件设置页一键自助查码激活</li>
+            </ul>
+            <div style="margin-top: 12px">
+              <a class="btn-primary" style="width: 100%; justify-content: center" href="https://ifdian.net/a/rufusaudit" target="_blank" rel="noopener noreferrer" data-zh="前往爱发电订阅" data-en="Subscribe via Afdian">
+                前往爱发电订阅
+              </a>
+            </div>
+          </div>
+          <div class="card">
+            <h3 data-zh="团队与国际版（年付 / Global）" data-en="Annual / Global Plan">团队与国际版（年付 / Global）</h3>
+            <div class="price-num mono">¥299 <span style="font-size: 13px; color: var(--muted)">/ 年 (Global MoR TBD)</span></div>
+            <p data-zh="面向高频运营与海外卖家，包含完整年度更新维护支持" data-en="For high-frequency sellers with 12-month maintenance &amp; updates">
+              面向高频运营与海外卖家，包含完整年度更新维护支持
+            </p>
+            <ul class="clean">
+              <li data-zh="连续 12 个月每月 100 次深度额度" data-en="100 deep analyses/month for 12 months">连续 12 个月每月 100 次深度额度</li>
+              <li data-zh="单设备授权绑定（支持工单换机解绑）" data-en="Single-device license with async unbind support">单设备授权绑定（支持工单换机解绑）</li>
+              <li data-zh="优先兼容亚马逊前台 DOM 结构变更" data-en="Priority storefront selector compatibility updates">优先兼容亚马逊前台 DOM 结构变更</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="support" class="block">
+        <h2 data-zh="退款、取消与售后支持规范" data-en="Refund, Cancellation &amp; Support Policy">退款、取消与售后支持规范</h2>
+        <div class="card">
+          <ul class="clean" style="margin-top: 0">
+            <li data-zh="免费试用保障：提供 3 次免登录完整免费额度，建议确认输出符合业务需求后再行订阅。" data-en="Free Trial First: 3 free analyses are provided before purchase so you can verify output quality on your listings.">
+              免费试用保障：提供 3 次免登录完整免费额度，建议确认输出符合业务需求后再行订阅。
+            </li>
+            <li data-zh="取消与退款：订阅用户可随时在支付平台取消后续自动续费；若因技术故障导致无法使用且 48 小时内未修复，可凭订单号申请全额退款，退款后对应激活码将自动失效。" data-en="Cancellation &amp; Refunds: You may cancel renewals anytime. If a verified technical outage prevents usage and cannot be resolved within 48 hours, contact support with your order ID for a refund (refunded keys are revoked automatically).">
+              取消与退款：订阅用户可随时在支付平台取消后续自动续费；若因技术故障导致无法使用且 48 小时内未修复，可凭订单号申请全额退款，退款后对应激活码将自动失效。
+            </li>
+            <li data-zh="换机解绑与技术反馈：请通过爱发电站内私信（ifdian.net/a/rufusaudit）或 GitHub Issues 提交订单号与问题描述，48 小时内异步处理。" data-en="Device Transfer &amp; Support: Contact us via Afdian messages (ifdian.net/a/rufusaudit) or GitHub Issues with your order ID; responses within 48 hours.">
+              换机解绑与技术反馈：请通过爱发电站内私信（ifdian.net/a/rufusaudit）或 GitHub Issues 提交订单号与问题描述，48 小时内异步处理。
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <strong>RufusAudit</strong> · Chrome Extension v0.2.0 · Maintainer: <span class="mono">TuringComplete1912</span>
+        </div>
+        <div>
+          <a href="https://ifdian.net/a/rufusaudit" target="_blank" rel="noopener noreferrer">Afdian (https://ifdian.net/a/rufusaudit)</a>
+          &nbsp;·&nbsp;
+          <a href="./privacy.html">Privacy Policy &amp; Limited Use</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var lang = 'zh';
+        var btn = document.getElementById('langBtn');
+        btn.addEventListener('click', function () {
+          lang = lang === 'zh' ? 'en' : 'zh';
+          btn.textContent = lang === 'zh' ? 'EN' : '中文';
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+          document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+            el.textContent = el.getAttribute('data-' + lang);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

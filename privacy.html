@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RufusAudit — Privacy Policy &amp; Chrome Web Store Limited Use</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --amber: #d97706;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .mono {
+        font-family: 'Consolas', ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      header {
+        background: var(--text);
+        color: #ffffff;
+        padding: 14px 20px;
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 24px 20px 48px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 22px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+      h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      .notice {
+        border-left: 4px solid var(--amber);
+        background: #fffbeb;
+        padding: 12px 14px;
+        color: var(--text);
+        font-size: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--bg);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div style="max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center">
+        <strong>RUFUS AUDIT · Privacy Policy &amp; Help</strong>
+        <a href="./index.html" style="color: #cbd5e1; text-decoration: none; font-size: 13.5px">← Back to Home / 返回首页</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="card">
+        <h1>Privacy Policy &amp; Limited Use Disclosure / 隐私政策与有限使用声明</h1>
+        <p class="mono" style="font-size: 12.5px">Last Updated: 2026-12-05 · Applies to RufusAudit Extension v0.2.0+</p>
+        <div class="notice">
+          <strong>Affirmative Chrome Web Store Limited Use Statement:</strong><br />
+          "The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements."
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>1. Data Collection &amp; Zero-Storage Architecture / 数据处理与零落盘架构</h2>
+        <ul>
+          <li>
+            <strong>On-Demand Public Product Fields Only:</strong> Product text (ASIN, title, brand, price, bullets, visible reviews/Q&amp;A, image count/dimensions) is read ONLY when you click <em>Extract Page / 提取当前页</em> on a public Amazon product page, or when you manually paste text in <em>Zero-DOM Manual Paste Mode</em>.
+          </li>
+          <li>
+            <strong>Zero Server Retention:</strong> Extracted product listing text is processed ephemerally in server memory over HTTPS/TLS and discarded immediately after returning your report. We never store, index, aggregate, resell, or train models on your listing text.
+          </li>
+          <li>
+            <strong>Never Accessed:</strong> RufusAudit never accesses Amazon Seller Central pages, account credentials, session cookies, private orders, ad reports, or unrelated browsing history.
+          </li>
+          <li>
+            <strong>Anonymous Device ID &amp; License Key:</strong> A random local <span class="mono">device_id</span> and your optional subscription <span class="mono">license_key</span> are stored in <span class="mono">chrome.storage.local</span> and synced with our HTTPS licensing server solely to enforce the 3-run free trial and active Plan A quota.
+          </li>
+          <li>
+            <strong>Optional BYOK API Key:</strong> Any optional LLM API key you enter is stored locally in <span class="mono">chrome.storage.local</span> (plaintext local browser storage — do not save on shared computers) and forwarded over HTTPS only to your chosen endpoint without being stored or logged by our server.
+          </li>
+          <li>
+            <strong>Third-Party Inference Providers:</strong> When you click Analyze, public listing text is transmitted over HTTPS/TLS to our configured LLM inference provider (Alibaba Cloud Bailian / Qwen or your selected BYOK endpoint) strictly to generate your requested output.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Data Flow Summary / 数据流清单</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Data Field</th>
+              <th>Trigger</th>
+              <th>Server Retention</th>
+              <th>User Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Public Product Listing Fields / Pasted Text</td>
+              <td>Explicit button click only</td>
+              <td>None (ephemeral memory only)</td>
+              <td>Use Manual Paste for zero DOM access</td>
+            </tr>
+            <tr>
+              <td>Anonymous <span class="mono">device_id</span> &amp; <span class="mono">license_key</span></td>
+              <td>Trial / License check</td>
+              <td>Retained while subscription active</td>
+              <td>Uninstall clears local storage; request server deletion via support</td>
+            </tr>
+            <tr>
+              <td>Optional BYOK API Key</td>
+              <td>User-entered in Settings</td>
+              <td>Never stored or logged on server</td>
+              <td>Clear anytime in Settings drawer</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>3. Policy Updates, Deletion &amp; Contact / 政策变更、删除权与联系支持</h2>
+        <p>
+          If our data handling practices ever change after installation, we will prominently notify users inside the extension UI prior to collecting or processing data under any updated practice.
+        </p>
+        <p>
+          For device unbinding, data deletion requests, or bug reports, contact the maintainer via
+          <a href="https://ifdian.net/a/rufusaudit" target="_blank" rel="noopener noreferrer">https://ifdian.net/a/rufusaudit</a>
+          or GitHub Issues.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
