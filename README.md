@@ -3,7 +3,7 @@
 [![Afdian Creator](https://img.shields.io/badge/Afdian-ifdian.net%2Fa%2Frufusaudit-946ce6)](https://ifdian.net/a/rufusaudit)
 
 > **Official Creator & Domestic Subscription Page (爱发电官方主页):** https://ifdian.net/a/rufusaudit  
-> **Live Product Website / Privacy Policy:** https://turingcomplete1912.github.io/rufusaudit/
+> **Live Product Website / Privacy Policy:** https://rufusaudit.cn/
 
 **RufusAudit** is a lightweight, bilingual (Chinese & English) Chrome Manifest V3 side-panel workbench for Amazon sellers. It focuses on deterministic listing compliance checks, zero-AI-cliché bullet rewriting, shopper persona profiling, and actionable graphic designer visual briefs.
 
